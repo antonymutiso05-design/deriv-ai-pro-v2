@@ -1,25 +1,10 @@
-# DERIV AI PRO — USD starter
+# DERIV AI PRO — market connection repair
 
-## Files
-- `app.py` — Streamlit dashboard
-- `requirements.txt` — Python dependencies
-- `README.md` — setup guide
+Replace the repository's `app.py`, `requirements.txt`, and `README.md` with these files, then redeploy Streamlit using `app.py`.
 
-## Features
-- Dynamically loads active Deriv symbols
-- Index-based market selection (avoids the earlier `list.index(x)` failure)
-- Historical tick retrieval and last-digit frequency table
-- Over, Under, Matches, Differs, Even and Odd historical hit-rate backtest
-- Manual trade submission
-- One-click rule-based trade submission, with DEMO/REAL account-type verification
-- USD stake validation and per-session order cap
+This build uses Deriv's current public Options WebSocket endpoint:
+`wss://api.derivws.com/trading/v1/options/ws/public`
 
-## Install
-Upload all three files to your GitHub repository, then deploy `app.py` using Streamlit Community Cloud.
+Includes active markets, historical ticks, digit frequencies and basic Over/Under/Matches/Differs/Even/Odd backtesting. Market selection uses an integer index to avoid the previous list.index error.
 
-Enter your numeric Deriv App ID in the sidebar. Market analysis does not need an API token. For trading, create a Deriv API token with `read` and `trade` permissions and enter it only in the password field in the running app. Do not put tokens in GitHub or source files.
-
-Start with a DEMO account. The app checks the account login ID and currency before submitting an order.
-
-## Important limitations
-This is a development starter, not a production unattended trading platform. It does not yet implement OAuth, a persistent background bot, automatic contract settlement monitoring, server-side daily loss enforcement, or permanent trade storage. The automated tab is deliberately one-click rather than continuous. Historical digit frequencies and hit rates do not predict future outcomes. Real trading can lose the full stake.
+Trading is intentionally disabled in this repair build. Current authenticated trading requires a REST Bearer-token request to obtain a short-lived account-specific OTP WebSocket URL. Do not use the old legacy authorize flow for live trading. Never commit API tokens to GitHub.
